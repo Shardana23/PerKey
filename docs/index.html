@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PerKey — One keyboard layout per physical keyboard for macOS</title>
+<meta name="description" content="PerKey switches the macOS input source automatically for each physical keyboard: Italian on the Mac, US on your mechanical keyboard. Free, open source, no keystrokes stored, no network.">
+<link rel="canonical" href="https://shardana23.github.io/PerKey/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="PerKey — One keyboard layout per physical keyboard">
+<meta property="og:description" content="Italian on the Mac, US on your mechanical keyboard, switched automatically. Free and open source for macOS.">
+<meta property="og:image" content="https://shardana23.github.io/PerKey/social-preview.jpeg">
+<meta property="og:url" content="https://shardana23.github.io/PerKey/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<style>
+  :root {
+    --blue: #2a6efa;
+    --indigo: #6140eb;
+    --bg: #0d0f14;
+    --text: #f2f3f7;
+    --muted: #9aa0ad;
+    --card: rgba(255,255,255,.055);
+    --border: rgba(255,255,255,.10);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Helvetica, Arial, sans-serif;
+    background:
+      radial-gradient(900px 600px at 10% -10%, rgba(42,110,250,.30), transparent 60%),
+      radial-gradient(800px 600px at 95% 20%, rgba(97,64,235,.18), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--blue); text-decoration: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; align-items: center; gap: 12px; padding: 26px 0; }
+  header img { width: 36px; height: 36px; border-radius: 9px; }
+  header .name { font-size: 17px; font-weight: 700; }
+  header .links { margin-left: auto; display: flex; align-items: center; gap: 16px; font-size: 13px; }
+  header .links a { color: var(--muted); }
+  header .links a:hover { color: var(--text); }
+  .lang { display: flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .lang button {
+    background: transparent; border: 0; color: var(--muted);
+    font: inherit; font-size: 12px; padding: 4px 9px; cursor: pointer;
+  }
+  html[data-lang="en"] .lang [data-set-lang="en"],
+  html[data-lang="it"] .lang [data-set-lang="it"] { background: rgba(255,255,255,.12); color: var(--text); }
+
+  .hero { display: flex; align-items: center; gap: 48px; padding: 48px 0 40px; }
+  .hero-text { flex: 1; }
+  h1 { font-size: 44px; line-height: 1.1; letter-spacing: -1px; font-weight: 800; }
+  .lead { font-size: 17px; color: var(--muted); margin-top: 16px; max-width: 520px; }
+  .actions { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 10px 18px; border-radius: 9px;
+    font-size: 14px; font-weight: 600;
+  }
+  .btn.primary { background: linear-gradient(135deg, var(--blue), var(--indigo)); color: white; box-shadow: 0 8px 22px rgba(42,110,250,.35); }
+  .btn.ghost { background: rgba(255,255,255,.08); color: var(--text); border: 1px solid var(--border); }
+  .meta { display: flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
+  .pill { font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.07); border: 1px solid var(--border); color: #c9ced8; }
+  .hero-shot { width: 440px; flex: 0 0 auto; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 26px 50px rgba(0,0,0,.5); }
+  .hero-shot img { width: 100%; display: block; }
+
+  section { padding: 34px 0; }
+  h2 { font-size: 24px; font-weight: 700; letter-spacing: -.3px; }
+  .section-sub { color: var(--muted); margin-top: 6px; font-size: 14px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 22px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .card h3 { font-size: 15px; font-weight: 650; margin-bottom: 5px; }
+  .card p { font-size: 13px; color: var(--muted); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 22px; }
+  .step .num {
+    width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+    background: rgba(42,110,250,.18); color: var(--blue); font-size: 12px; font-weight: 700; margin-bottom: 10px;
+  }
+  .step h3 { font-size: 14px; margin-bottom: 4px; }
+  .step p { font-size: 13px; color: var(--muted); }
+  .shots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 22px; }
+  .shots img { width: 100%; border-radius: 10px; border: 1px solid var(--border); display: block; }
+  .install-note { margin-top: 14px; font-size: 13px; color: var(--muted); }
+  code { font-family: "SF Mono", Menlo, monospace; font-size: 12px; background: rgba(255,255,255,.08); padding: 2px 6px; border-radius: 5px; }
+  details { border-bottom: 1px solid rgba(255,255,255,.07); padding: 12px 0; }
+  details:last-child { border-bottom: 0; }
+  summary { cursor: pointer; font-weight: 600; font-size: 14px; }
+  details p { color: var(--muted); font-size: 13px; margin-top: 8px; }
+  footer { border-top: 1px solid rgba(255,255,255,.07); margin-top: 30px; padding: 26px 0 40px; color: var(--muted); font-size: 12px; display: flex; gap: 16px; flex-wrap: wrap; }
+  footer a { color: var(--muted); }
+  footer a:hover { color: var(--text); }
+
+  [data-lang] { display: none; }
+  html[data-lang="en"] [data-lang="en"] { display: revert; }
+  html[data-lang="it"] [data-lang="it"] { display: revert; }
+
+  @media (max-width: 820px) {
+    .hero { flex-direction: column; align-items: flex-start; }
+    .hero-shot { width: 100%; }
+    .grid, .steps, .shots { grid-template-columns: 1fr; }
+    h1 { font-size: 34px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="icon.png" alt="PerKey icon">
+    <span class="name">PerKey</span>
+    <div class="links">
+      <div class="lang">
+        <button data-set-lang="en">EN</button>
+        <button data-set-lang="it">IT</button>
+      </div>
+      <a href="https://github.com/Shardana23/PerKey">GitHub</a>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-text">
+      <h1>
+        <span data-lang="en">One keyboard layout per physical keyboard.</span>
+        <span data-lang="it">Un layout per ogni tastiera fisica.</span>
+      </h1>
+      <p class="lead">
+        <span data-lang="en">Italian on the Mac keyboard, US on your mechanical keyboard. PerKey switches the macOS input source automatically — without remapping keys and without storing a single keystroke.</span>
+        <span data-lang="it">Italiano sulla tastiera del Mac, USA sulla meccanica. PerKey cambia da solo la sorgente di input di macOS — senza rimappare i tasti e senza salvare un solo carattere.</span>
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/Shardana23/PerKey/releases/latest">
+          <span data-lang="en">Download for macOS</span><span data-lang="it">Scarica per macOS</span>
+        </a>
+        <a class="btn ghost" href="https://github.com/Shardana23/PerKey">
+          <span data-lang="en">View source</span><span data-lang="it">Vedi il codice</span>
+        </a>
+      </div>
+      <div class="meta">
+        <span class="pill">macOS 13+</span>
+        <span class="pill">Apple Silicon &amp; Intel</span>
+        <span class="pill" data-lang="en">No network</span>
+        <span class="pill" data-lang="it">Nessuna rete</span>
+        <span class="pill">MIT</span>
+      </div>
+    </div>
+    <div class="hero-shot"><img src="screenshots/setup-keyboard.jpeg" alt="PerKey setup with the layout preview"></div>
+  </div>
+
+  <section>
+    <h2><span data-lang="en">Why PerKey</span><span data-lang="it">Perché PerKey</span></h2>
+    <p class="section-sub">
+      <span data-lang="en">Built for the everyday mix of an Italian Mac and an American mechanical keyboard.</span>
+      <span data-lang="it">Pensata per chi usa ogni giorno un Mac italiano e una tastiera meccanica americana.</span>
+    </p>
+    <div class="grid">
+      <div class="card">
+        <h3><span data-lang="en">Automatic per-keyboard layout</span><span data-lang="it">Layout automatico per tastiera</span></h3>
+        <p><span data-lang="en">Type on the Mac keyboard and get Italian; type on the external one and get US. It switches back when you return.</span><span data-lang="it">Scrivi sulla tastiera del Mac e ottieni Italiano; scrivi su quella esterna e ottieni USA. Torna indietro quando ripassi.</span></p>
+      </div>
+      <div class="card">
+        <h3><span data-lang="en">Recognised with one key</span><span data-lang="it">Riconosciuta con un tasto</span></h3>
+        <p><span data-lang="en">Press the key that types <code>?</code> once: PerKey compares it with the macOS layout tables and selects the matching layout.</span><span data-lang="it">Premi una volta il tasto che scrive <code>?</code>: PerKey lo confronta con le tabelle di macOS e seleziona il layout giusto.</span></p>
+      </div>
+      <div class="card">
+        <h3><span data-lang="en">No keystrokes stored</span><span data-lang="it">Nessun tasto salvato</span></h3>
+        <p><span data-lang="en">It reads which <em>device</em> sent a key and discards the event. No network, no analytics, no telemetry.</span><span data-lang="it">Legge da <em>quale dispositivo</em> arriva un tasto e scarta l'evento. Nessuna rete, nessuna analisi, nessuna telemetria.</span></p>
+      </div>
+      <div class="card">
+        <h3><span data-lang="en">Small menu-bar app</span><span data-lang="it">Piccola app nella barra</span></h3>
+        <p><span data-lang="en">Sound on/off with volume, pause, launch at login, hide the icon. No Dock clutter.</span><span data-lang="it">Suono on/off con volume, pausa, avvio al login, icona nascondibile. Niente ingombro nel Dock.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span data-lang="en">How it works</span><span data-lang="it">Come funziona</span></h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3><span data-lang="en">Grant Input Monitoring</span><span data-lang="it">Concedi Monitoraggio input</span></h3>
+        <p><span data-lang="en">Needed only to know which keyboard you pressed. Confirm macOS's “Quit &amp; Reopen”.</span><span data-lang="it">Serve solo a sapere quale tastiera hai premuto. Conferma «Esci e riapri» di macOS.</span></p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3><span data-lang="en">Confirm the two layouts</span><span data-lang="it">Conferma i due layout</span></h3>
+        <p><span data-lang="en">PerKey proposes the Mac layout and asks for <code>?</code> on the external keyboard.</span><span data-lang="it">PerKey propone il layout del Mac e chiede il <code>?</code> sulla tastiera esterna.</span></p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3><span data-lang="en">Forget about it</span><span data-lang="it">Dimenticatene</span></h3>
+        <p><span data-lang="en">Each keyboard is remembered. Reconnect it and the layout comes back automatically.</span><span data-lang="it">Ogni tastiera viene ricordata. Ricollegala e il layout torna da solo.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span data-lang="en">Screenshots</span><span data-lang="it">Anteprime</span></h2>
+    <div class="shots">
+      <img src="screenshots/setup-permission.jpeg" alt="Input Monitoring permission">
+      <img src="screenshots/setup-keyboard.jpeg" alt="Layout preview with the ? key">
+      <img src="screenshots/settings.jpeg" alt="PerKey settings">
+    </div>
+  </section>
+
+  <section>
+    <h2><span data-lang="en">Install</span><span data-lang="it">Installa</span></h2>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <p><span data-lang="en">Download <code>PerKey-0.1.1.dmg</code> from the latest release.</span><span data-lang="it">Scarica <code>PerKey-0.1.1.dmg</code> dalla release più recente.</span></p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <p><span data-lang="en">Open the DMG and drag PerKey into Applications.</span><span data-lang="it">Apri il DMG e trascina PerKey in Applicazioni.</span></p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <p><span data-lang="en">First launch: right-click the app → Open (the build is ad-hoc signed).</span><span data-lang="it">Primo avvio: clic destro sull'app → Apri (la build è firmata ad-hoc).</span></p>
+      </div>
+    </div>
+    <p class="install-note">
+      <span data-lang="en">Requires macOS 13 Ventura or later. Free and open source under the MIT licence.</span>
+      <span data-lang="it">Richiede macOS 13 Ventura o successivo. Gratis e open source con licenza MIT.</span>
+    </p>
+  </section>
+
+  <section>
+    <h2><span data-lang="en">FAQ</span><span data-lang="it">Domande frequenti</span></h2>
+    <div style="margin-top:14px">
+      <details>
+        <summary><span data-lang="en">Does PerKey remap keys?</span><span data-lang="it">PerKey rimappa i tasti?</span></summary>
+        <p><span data-lang="en">No. It only selects the macOS input source; keys keep their normal meaning.</span><span data-lang="it">No. Cambia solo la sorgente di input di macOS; i tasti mantengono il loro significato.</span></p>
+      </details>
+      <details>
+        <summary><span data-lang="en">Does it work with Karabiner-Elements?</span><span data-lang="it">Funziona con Karabiner-Elements?</span></summary>
+        <p><span data-lang="en">Yes: Karabiner remaps keys, PerKey chooses the layout. They do different jobs.</span><span data-lang="it">Sì: Karabiner rimappa i tasti, PerKey sceglie il layout. Fanno cose diverse.</span></p>
+      </details>
+      <details>
+        <summary><span data-lang="en">Does it record what I type?</span><span data-lang="it">Registra quello che scrivo?</span></summary>
+        <p><span data-lang="en">No. It reads which device sent a key and discards the event. There is no networking code in the app.</span><span data-lang="it">No. Legge da quale dispositivo arriva un tasto e scarta l'evento. Nell'app non c'è codice di rete.</span></p>
+      </details>
+      <details>
+        <summary><span data-lang="en">Why does macOS ask to quit and reopen?</span><span data-lang="it">Perché macOS chiede di chiudere e riaprire?</span></summary>
+        <p><span data-lang="en">macOS applies Input Monitoring when a process starts, so the app must restart once after you grant it.</span><span data-lang="it">macOS applica il Monitoraggio input all'avvio del processo, quindi l'app va riavviata una volta dopo il permesso.</span></p>
+      </details>
+    </div>
+  </section>
+
+  <footer>
+    <span>© 2026 PerKey contributors · MIT</span>
+    <a href="https://github.com/Shardana23/PerKey">GitHub</a>
+    <a href="https://github.com/Shardana23/PerKey/releases"><span data-lang="en">Releases</span><span data-lang="it">Release</span></a>
+  </footer>
+</div>
+
+<script>
+  function setLang(lang) {
+    document.documentElement.dataset.lang = lang;
+    document.documentElement.lang = lang;
+  }
+  document.querySelectorAll('[data-set-lang]').forEach(function (button) {
+    button.addEventListener('click', function () { setLang(button.dataset.setLang); });
+  });
+  setLang((navigator.language || 'en').toLowerCase().startsWith('it') ? 'it' : 'en');
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PerKey",
+  "operatingSystem": "macOS 13+",
+  "applicationCategory": "UtilitiesApplication",
+  "description": "Automatically switch the macOS input source for each physical keyboard.",
+  "url": "https://shardana23.github.io/PerKey/",
+  "downloadUrl": "https://github.com/Shardana23/PerKey/releases/latest",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+</body>
+</html>

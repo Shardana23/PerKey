@@ -20,6 +20,8 @@ The interface follows the macOS language: **English by default**, Italian on
 Italian systems. You can override it per app in System Settings → General →
 Language & Region → Applications.
 
+**Website:** <https://shardana23.github.io/PerKey/>
+
 ## Features
 
 - One layout per physical keyboard, switched automatically.
@@ -203,6 +205,8 @@ ripassi alla tastiera del Mac.
 L'interfaccia segue la lingua di macOS: **inglese di default**, italiano sui
 sistemi in italiano. Puoi forzarla per la singola app in Impostazioni di Sistema
 → Generali → Lingua e regione → Applicazioni.
+
+**Sito:** <https://shardana23.github.io/PerKey/>
 
 ## Funzioni
 
