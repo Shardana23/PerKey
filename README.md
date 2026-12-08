@@ -25,6 +25,16 @@ Language & Region → Applications.
 - English and Italian, following the macOS language.
 - Configuration export/import. No keystrokes stored, no network, no telemetry.
 
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/setup-permission.jpeg" width="31%">
+  <img src="docs/screenshots/setup-keyboard.jpeg" width="31%">
+  <img src="docs/screenshots/settings.jpeg" width="31%">
+</p>
+
+<p align="center"><sub>Guided setup, layout preview and settings (Italian interface).</sub></p>
+
 ---
 
 ## Requirements
