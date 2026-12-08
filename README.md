@@ -101,10 +101,15 @@ layouts — nothing else.
 
 ## How the layout is detected
 
-Many keyboards report a USB HID country code; PerKey maps it to the
-corresponding macOS layout. Others only report a model name, and some report
-nothing at all. Detection is therefore a *proposal*: the setup assistant always
-asks you to confirm it, and you can pick any installed layout from the list.
+When the hardware reports a USB HID country code or a model name that matches a
+known layout, PerKey uses it as a first proposal. Many mechanical keyboards
+report nothing, so the setup assistant also asks for the key that types `?`:
+comparing that physical key with every enabled layout tells which ones produce
+`?` there, and the matching layout is selected. `?` sits on different keys in
+different layouts, which makes it a good discriminator.
+
+Detection is always a *proposal*: the preview shows the result and you can pick
+any installed layout from the list before confirming.
 
 ## Known limitations
 
@@ -256,10 +261,15 @@ produttore/prodotto e i layout scelti: nient'altro.
 
 ## Come viene rilevato il layout
 
-Molte tastiere dichiarano un codice paese USB HID; PerKey lo traduce nel layout
-macOS corrispondente. Altre riportano solo il nome del modello, altre niente.
-Il rilevamento è quindi una *proposta*: la configurazione guidata chiede sempre
-conferma e puoi scegliere qualsiasi layout installato dall'elenco.
+Quando l'hardware dichiara un codice paese USB HID o un nome modello
+riconoscibile, PerKey lo usa come prima proposta. Molte tastiere meccaniche non
+dichiarano nulla, quindi la configurazione guidata chiede anche il tasto che
+scrive `?`: confrontando quel tasto fisico con i layout abilitati si capisce
+quali producono `?` lì, e quello corrispondente viene selezionato. Il `?` si
+trova su tasti diversi nei diversi layout, quindi distingue bene.
+
+Il rilevamento è sempre una *proposta*: l'anteprima mostra il risultato e puoi
+scegliere qualsiasi layout installato dall'elenco prima di confermare.
 
 ## Limiti noti
 
