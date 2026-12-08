@@ -750,21 +750,14 @@ struct SetupView: View {
                     }
                 )
             } else if model.listeningForKeyboard {
-                HStack(spacing: 14) {
-                    ProgressView().controlSize(.small)
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text(L10n.t("In ascolto…", "Listening…"))
-                            .font(.system(size: 14, weight: .semibold))
-                        Text(L10n.t(
-                            "Premi il tasto che scrive ? sulla tastiera esterna.",
-                            "Press the key that types ? on the external keyboard."
-                        ))
-                        .font(.system(size: 12))
-                        .foregroundStyle(.secondary)
-                    }
-                    Spacer()
-                }
-                .perkeyCard()
+                ProbeCard(
+                    title: L10n.t("Premi il tasto ?", "Press the ? key"),
+                    subtitle: L10n.t(
+                        "sulla tastiera esterna che vuoi configurare",
+                        "on the external keyboard you want to set up"
+                    ),
+                    listening: true
+                )
             } else {
                 Button(L10n.t("Rileva la tastiera", "Detect the keyboard")) {
                     model.beginListening()
@@ -774,28 +767,24 @@ struct SetupView: View {
             }
 
             if model.externalDevice != nil {
-                if model.probing || model.probeNote != nil {
-                    HStack(spacing: 8) {
-                        if model.probing {
-                            ProgressView().controlSize(.mini)
-                        } else {
-                            Image(systemName: "wand.and.stars")
-                                .font(.system(size: 12, weight: .semibold))
-                                .foregroundStyle(Color.perkeyBlue)
-                        }
-                        Text(model.probeNote ?? "")
+                if model.probing {
+                    ProbeCard(
+                        title: L10n.t("Premi il tasto ?", "Press the ? key"),
+                        subtitle: L10n.t(
+                            "sulla tastiera «\(model.externalDevice?.displayName ?? "")»",
+                            "on the “\(model.externalDevice?.displayName ?? "")” keyboard"
+                        ),
+                        listening: true
+                    )
+                } else if let note = model.probeNote {
+                    Label {
+                        Text(note)
                             .font(.system(size: 11))
-                            .foregroundStyle(.secondary)
                             .fixedSize(horizontal: false, vertical: true)
-                        Spacer(minLength: 0)
-                        if model.probing {
-                            Button(L10n.t("Annulla", "Cancel")) {
-                                model.stopProbe()
-                            }
-                            .buttonStyle(.borderless)
-                            .controlSize(.mini)
-                        }
+                    } icon: {
+                        Image(systemName: "checkmark.circle")
                     }
+                    .foregroundStyle(.secondary)
                     .padding(.horizontal, 2)
                 }
 
@@ -1091,6 +1080,67 @@ private struct StepIndicator: View {
             }
         }
         .animation(.easeInOut(duration: 0.25), value: current)
+    }
+}
+
+private struct ProbeCard: View {
+    let title: String
+    let subtitle: String
+    let listening: Bool
+
+    var body: some View {
+        HStack(spacing: 14) {
+            ProbeKeycap()
+
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title)
+                    .font(.system(size: 15, weight: .semibold))
+                Text(subtitle)
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            Spacer(minLength: 8)
+
+            if listening {
+                ProgressView().controlSize(.small)
+            }
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            Color.perkeyBlue.opacity(0.14),
+            in: RoundedRectangle(cornerRadius: 14, style: .continuous)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .strokeBorder(Color.perkeyBlue.opacity(0.40), lineWidth: 1)
+        )
+    }
+}
+
+private struct ProbeKeycap: View {
+    var body: some View {
+        RoundedRectangle(cornerRadius: 9, style: .continuous)
+            .fill(
+                LinearGradient(
+                    colors: [.perkeyBlue, .perkeyIndigo],
+                    startPoint: .topLeading,
+                    endPoint: .bottomTrailing
+                )
+            )
+            .overlay(
+                Text("?")
+                    .font(.system(size: 20, weight: .bold, design: .rounded))
+                    .foregroundStyle(.white)
+            )
+            .frame(width: 42, height: 40)
+            .overlay(
+                RoundedRectangle(cornerRadius: 9, style: .continuous)
+                    .strokeBorder(Color.white.opacity(0.20), lineWidth: 1)
+            )
+            .shadow(color: Color.perkeyBlue.opacity(0.55), radius: 8, y: 2)
     }
 }
 
