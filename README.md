@@ -1,5 +1,10 @@
 # PerKey
 
+![macOS 13+](https://img.shields.io/badge/macOS-13%2B-blue)
+![Apple Silicon + Intel](https://img.shields.io/badge/arch-arm64%20%7C%20x86__64-lightgrey)
+![License MIT](https://img.shields.io/badge/license-MIT-green)
+![No network](https://img.shields.io/badge/network-none-brightgreen)
+
 **One keyboard layout per physical keyboard, automatically.**
 
 PerKey is a small menu-bar app for macOS. If you use an external keyboard with a
@@ -28,12 +33,26 @@ Language & Region → Applications.
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/setup-permission.jpeg" width="31%">
-  <img src="docs/screenshots/setup-keyboard.jpeg" width="31%">
-  <img src="docs/screenshots/settings.jpeg" width="31%">
+  <img src="docs/screenshots/setup-permission.jpeg" width="31%" alt="PerKey setup: Input Monitoring permission on macOS">
+  <img src="docs/screenshots/setup-keyboard.jpeg" width="31%" alt="PerKey recognising the external keyboard layout with the ? key">
+  <img src="docs/screenshots/settings.jpeg" width="31%" alt="PerKey settings: per-keyboard layouts, sound and volume">
 </p>
 
 <p align="center"><sub>Guided setup, layout preview and settings (English interface).</sub></p>
+
+## Who it is for
+
+- You use a Mac with an Italian (or another) layout and an external mechanical keyboard with a US layout.
+- You switch input source by hand every time you move between the two.
+- You want each keyboard to keep its own layout, without remapping keys.
+
+## FAQ
+
+**Does PerKey remap keys?** No. It only selects the macOS input source; keys keep their normal meaning.
+**Does it work alongside Karabiner-Elements?** Yes: Karabiner remaps keys, PerKey chooses the layout.
+**Does it record what I type?** No. It reads which *device* sent a key and discards the event.
+**Why does macOS ask to quit and reopen after granting the permission?** macOS applies Input Monitoring when a process starts, so the app must restart once.
+**Does it need the network?** Never. No analytics, no telemetry, no update checks.
 
 ---
 
@@ -195,6 +214,20 @@ sistemi in italiano. Puoi forzarla per la singola app in Impostazioni di Sistema
 - Inglese e italiano, seguendo la lingua di macOS.
 - Esporta/importa configurazione. Nessun tasto salvato, nessuna rete, nessuna
   telemetria.
+
+## Per chi è
+
+- Usi un Mac con layout italiano (o un altro) e una tastiera meccanica esterna con layout USA.
+- Cambi sorgente di input a mano ogni volta che passi dall'una all'altra.
+- Vuoi che ogni tastiera mantenga il suo layout, senza rimappare i tasti.
+
+## Domande frequenti
+
+**PerKey rimappa i tasti?** No. Cambia solo la sorgente di input di macOS; i tasti mantengono il loro significato.
+**Funziona insieme a Karabiner-Elements?** Sì: Karabiner rimappa i tasti, PerKey sceglie il layout.
+**Registra quello che scrivo?** No. Legge da *quale dispositivo* arriva un tasto e scarta l'evento.
+**Perché macOS chiede di chiudere e riaprire dopo il permesso?** macOS applica il Monitoraggio input all'avvio del processo, quindi l'app va riavviata una volta.
+**Serve la rete?** Mai. Nessuna analisi, nessuna telemetria, nessun controllo aggiornamenti.
 
 ## Requisiti
 
