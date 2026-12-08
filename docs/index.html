@@ -93,9 +93,9 @@
   footer a { color: var(--muted); }
   footer a:hover { color: var(--text); }
 
-  [data-lang] { display: none; }
-  html[data-lang="en"] [data-lang="en"] { display: revert; }
-  html[data-lang="it"] [data-lang="it"] { display: revert; }
+  body [data-lang] { display: none; }
+  html[data-lang="en"] body [data-lang="en"] { display: revert; }
+  html[data-lang="it"] body [data-lang="it"] { display: revert; }
 
   @media (max-width: 820px) {
     .hero { flex-direction: column; align-items: flex-start; }
