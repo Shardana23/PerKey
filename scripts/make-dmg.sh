@@ -5,7 +5,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-VERSION="${VERSION:-1.0.0}"
+VERSION="${VERSION:-0.1.0}"
 APP="$ROOT/build/PerKey.app"
 DMG="$ROOT/build/PerKey-$VERSION.dmg"
 STAGE="$ROOT/build/dmg"
