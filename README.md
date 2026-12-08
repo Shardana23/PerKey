@@ -33,7 +33,7 @@ Language & Region → Applications.
   <img src="docs/screenshots/settings.jpeg" width="31%">
 </p>
 
-<p align="center"><sub>Guided setup, layout preview and settings (Italian interface).</sub></p>
+<p align="center"><sub>Guided setup, layout preview and settings (English interface).</sub></p>
 
 ---
 
