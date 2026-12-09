@@ -32,6 +32,14 @@ Language & Region → Applications.
 - English and Italian, following the macOS language.
 - Configuration export/import. No keystrokes stored, no network, no telemetry.
 
+## Demo
+
+<p align="center">
+  <img src="docs/screenshots/perkey-switch.gif" alt="PerKey switching the macOS layout between two physical keyboards" width="640">
+</p>
+
+<p align="center"><sub>Two keyboards, two layouts: U.S. and French, then German and Russian.</sub></p>
+
 ## Screenshots
 
 <p align="center">
