@@ -1122,25 +1122,35 @@ private struct ProbeCard: View {
 
 private struct ProbeKeycap: View {
     var body: some View {
-        RoundedRectangle(cornerRadius: 9, style: .continuous)
-            .fill(
-                LinearGradient(
-                    colors: [.perkeyBlue, .perkeyIndigo],
-                    startPoint: .topLeading,
-                    endPoint: .bottomTrailing
+        TimelineView(.animation) { context in
+            let time = context.date.timeIntervalSinceReferenceDate
+            let pulse = (sin(time * 2 * .pi / 1.6) + 1) / 2
+
+            RoundedRectangle(cornerRadius: 9, style: .continuous)
+                .fill(
+                    LinearGradient(
+                        colors: [.perkeyBlue, .perkeyIndigo],
+                        startPoint: .topLeading,
+                        endPoint: .bottomTrailing
+                    )
                 )
-            )
-            .overlay(
-                Text("?")
-                    .font(.system(size: 20, weight: .bold, design: .rounded))
-                    .foregroundStyle(.white)
-            )
-            .frame(width: 42, height: 40)
-            .overlay(
-                RoundedRectangle(cornerRadius: 9, style: .continuous)
-                    .strokeBorder(Color.white.opacity(0.20), lineWidth: 1)
-            )
-            .shadow(color: Color.perkeyBlue.opacity(0.55), radius: 8, y: 2)
+                .overlay(
+                    Text("?")
+                        .font(.system(size: 20, weight: .bold, design: .rounded))
+                        .foregroundStyle(.white)
+                )
+                .frame(width: 42, height: 40)
+                .overlay(
+                    RoundedRectangle(cornerRadius: 9, style: .continuous)
+                        .strokeBorder(Color.white.opacity(0.20), lineWidth: 1)
+                )
+                .shadow(
+                    color: Color.perkeyBlue.opacity(0.30 + 0.40 * pulse),
+                    radius: 5 + 8 * pulse,
+                    y: 2
+                )
+                .scaleEffect(1.0 + 0.04 * pulse)
+        }
     }
 }
 
