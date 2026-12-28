@@ -24,12 +24,16 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWi
     private var alertWatchDeadline: Date?
     private var pendingUnknown: [DeviceInfo] = []
     private var dismissedUnknown = Set<String>()
+    private var openedByUser = false
 
     // MARK: Launch
 
     static func launch(args: [String]) {
         let controller = AppController()
         controller.agentMode = args.contains("--agent")
+        // Finder and Launchpad pass a -psn_... argument when the user opens
+        // the app; a login-item launch does not.
+        controller.openedByUser = args.dropFirst().contains { $0.hasPrefix("-psn_") }
         shared = controller
         let app = NSApplication.shared
         app.delegate = controller
@@ -39,7 +43,17 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWi
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         UNUserNotificationCenter.current().delegate = self
-        createStatusItem()
+        let hidden = store.config.menuBarHidden
+        let launchedByUser = openedByUser || !launchAtLogin
+        if hidden && !launchedByUser {
+            // Started by the login item with the icon hidden: stay hidden.
+            Log.write("menu bar icon hidden at launch")
+        } else {
+            if hidden {
+                store.update { $0.menuBarHidden = false }
+            }
+            createStatusItem()
+        }
         wireEngine()
         startPermissionFlow()
         engine.writeStatus()
@@ -99,6 +113,15 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWi
             NSStatusBar.system.removeStatusItem(statusItem)
         }
         statusItem = nil
+        store.update { $0.menuBarHidden = true }
+    }
+
+    /// Shows the icon again and remembers the choice.
+    func restoreStatusItem() {
+        if store.config.menuBarHidden {
+            store.update { $0.menuBarHidden = false }
+        }
+        createStatusItem()
     }
 
     private func wireEngine() {
@@ -264,6 +287,10 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWi
     /// Restarts the app, which is sometimes needed before macOS applies a
     /// newly granted Input Monitoring permission to a running process.
     func relaunch() {
+        // A relaunch comes from an explicit user action: bring the icon back.
+        if store.config.menuBarHidden {
+            store.update { $0.menuBarHidden = false }
+        }
         let path = Bundle.main.bundlePath.replacingOccurrences(of: "'", with: "'\\''")
         let task = Process()
         task.executableURL = URL(fileURLWithPath: "/bin/sh")
@@ -920,7 +947,7 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWi
         _ sender: NSApplication,
         hasVisibleWindows flag: Bool
     ) -> Bool {
-        createStatusItem()
+        restoreStatusItem()
         NSApp.activate(ignoringOtherApps: true)
         if store.config.onboardingCompleted {
             openSettings()

@@ -147,6 +147,9 @@ public struct Config: Codable, Equatable, Sendable {
     public var defaultSource: String?
     public var devices: [DeviceRule]
     public var onboardingCompleted: Bool
+    /// Whether the menu-bar icon was hidden by the user. Persists across
+    /// launches and reboots; opening the app brings the icon back.
+    public var menuBarHidden: Bool
 
     enum CodingKeys: String, CodingKey {
         case version
@@ -156,6 +159,7 @@ public struct Config: Codable, Equatable, Sendable {
         case defaultSource = "default"
         case onboardingCompleted = "onboarding_completed"
         case soundEnabled = "sound_enabled"
+        case menuBarHidden = "menu_bar_hidden"
     }
 
     public init(
@@ -165,7 +169,8 @@ public struct Config: Codable, Equatable, Sendable {
         volume: Double = 0.8,
         defaultSource: String? = nil,
         devices: [DeviceRule] = [],
-        onboardingCompleted: Bool = false
+        onboardingCompleted: Bool = false,
+        menuBarHidden: Bool = false
     ) {
         self.version = version
         self.sound = sound
@@ -174,6 +179,7 @@ public struct Config: Codable, Equatable, Sendable {
         self.defaultSource = defaultSource
         self.devices = devices
         self.onboardingCompleted = onboardingCompleted
+        self.menuBarHidden = menuBarHidden
     }
 
     public init(from decoder: Decoder) throws {
@@ -186,6 +192,7 @@ public struct Config: Codable, Equatable, Sendable {
         devices = try container.decodeIfPresent([DeviceRule].self, forKey: .devices) ?? []
         onboardingCompleted = try container.decodeIfPresent(Bool.self, forKey: .onboardingCompleted)
             ?? (version >= Config.currentVersion && !devices.isEmpty)
+        menuBarHidden = try container.decodeIfPresent(Bool.self, forKey: .menuBarHidden) ?? false
     }
 
     public enum Resolution: Equatable {

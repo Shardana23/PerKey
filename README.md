@@ -75,7 +75,7 @@ Language & Region → Applications.
 
 ## Install
 
-1. Download `PerKey-0.1.2.dmg` from the Releases page.
+1. Download `PerKey-0.1.3.dmg` from the Releases page.
 2. Open the DMG and drag **PerKey** into **Applications**.
 3. Launch PerKey from Applications.
 
@@ -179,7 +179,7 @@ cd PerKey
 swift build            # debug
 swift run PerKey selftest
 ./scripts/build-app.sh # universal build/PerKey.app (ad-hoc signed)
-./scripts/make-dmg.sh  # build/PerKey-0.1.2.dmg
+./scripts/make-dmg.sh  # build/PerKey-0.1.3.dmg
 ```
 
 `swift test` runs the XCTest suite when full Xcode is installed.
@@ -254,7 +254,7 @@ sistemi in italiano. Puoi forzarla per la singola app in Impostazioni di Sistema
 
 ## Installazione
 
-1. Scarica `PerKey-0.1.2.dmg` dalla pagina Releases.
+1. Scarica `PerKey-0.1.3.dmg` dalla pagina Releases.
 2. Apri il DMG e trascina **PerKey** in **Applicazioni**.
 3. Avvia PerKey da Applicazioni.
 
@@ -356,7 +356,7 @@ cd PerKey
 swift build            # debug
 swift run PerKey selftest
 ./scripts/build-app.sh # build/PerKey.app universale (firmata ad-hoc)
-./scripts/make-dmg.sh  # build/PerKey-0.1.2.dmg
+./scripts/make-dmg.sh  # build/PerKey-0.1.3.dmg
 ```
 
 Con Xcode completo, `swift test` esegue la suite XCTest.
