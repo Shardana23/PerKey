@@ -179,6 +179,6 @@ public final class Engine {
 }
 
 public enum PerKeyVersion {
-    public static let short = "0.1.3"
-    public static let build = "4"
+    public static let short = "0.1.4"
+    public static let build = "5"
 }

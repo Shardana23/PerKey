@@ -169,6 +169,10 @@ final class SettingsModel: ObservableObject {
         app?.openSetup(startingWith: nil, externalOnly: false)
     }
 
+    func openSupport() {
+        app?.openSupportPage()
+    }
+
     func openPrivacy() {
         app?.openPrivacySettings()
     }
@@ -266,6 +270,28 @@ struct SettingsView: View {
 
                 Button(L10n.t("Prova", "Test")) { model.testSound() }
                     .disabled(model.sound == "none")
+            }
+
+            Section {
+                HStack(spacing: 12) {
+                    Image(systemName: "cup.and.saucer.fill")
+                        .font(.system(size: 16))
+                        .foregroundStyle(Color(red: 1.0, green: 0.72, blue: 0.0))
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L10n.t("PerKey è gratis e open source", "PerKey is free and open source"))
+                            .font(.system(size: 13, weight: .semibold))
+                        Text(L10n.t(
+                            "Se ti è utile, puoi offrirmi un caffè.",
+                            "If it helps you, you can buy me a coffee."
+                        ))
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Button(L10n.t("Offrimi un caffè", "Buy me a coffee")) {
+                        model.openSupport()
+                    }
+                }
             }
         }
         .formStyle(.grouped)

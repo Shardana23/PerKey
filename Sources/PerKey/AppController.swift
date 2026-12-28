@@ -423,6 +423,15 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWi
 
         menu.addItem(.separator())
 
+        let support = NSMenuItem(
+            title: L10n.t("Offrimi un caffè…", "Buy me a coffee…"),
+            action: #selector(supportAction),
+            keyEquivalent: ""
+        )
+        support.image = NSImage(systemSymbolName: "cup.and.saucer.fill", accessibilityDescription: nil)
+        support.target = self
+        menu.addItem(support)
+
         let about = NSMenuItem(
             title: L10n.t("Informazioni su PerKey", "About PerKey"),
             action: #selector(aboutAction),
@@ -955,6 +964,16 @@ final class AppController: NSObject, NSApplicationDelegate, NSMenuDelegate, NSWi
             openSetup(startingWith: nil, externalOnly: false)
         }
         return true
+    }
+
+    @objc private func supportAction() { openSupportPage() }
+
+    /// Opens the optional support page in the default browser. The app itself
+    /// never connects to the network.
+    func openSupportPage() {
+        if let url = URL(string: "https://buymeacoffee.com/shardana23") {
+            NSWorkspace.shared.open(url)
+        }
     }
 
     @objc private func aboutAction() {

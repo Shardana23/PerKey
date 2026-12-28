@@ -4,6 +4,7 @@
 ![Apple Silicon + Intel](https://img.shields.io/badge/arch-arm64%20%7C%20x86__64-lightgrey)
 ![License MIT](https://img.shields.io/badge/license-MIT-green)
 ![No network](https://img.shields.io/badge/network-none-brightgreen)
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-support-FFDD00?style=flat&logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/shardana23)
 
 **One keyboard layout per physical keyboard, automatically.**
 
@@ -75,7 +76,7 @@ Language & Region → Applications.
 
 ## Install
 
-1. Download `PerKey-0.1.3.dmg` from the Releases page.
+1. Download `PerKey-0.1.4.dmg` from the Releases page.
 2. Open the DMG and drag **PerKey** into **Applications**.
 3. Launch PerKey from Applications.
 
@@ -130,7 +131,8 @@ PerKey reads HID keyboard events through IOKit only to find out which device
 sent them. The event values are inspected in memory and discarded immediately.
 The app contains no networking code, no analytics and no telemetry. Its
 configuration file lists device names, vendor/product IDs and the chosen
-layouts — nothing else.
+layouts — nothing else. The only external link is the optional Buy Me a Coffee
+page, opened in your default browser when you choose it.
 
 ## How the layout is detected
 
@@ -179,7 +181,7 @@ cd PerKey
 swift build            # debug
 swift run PerKey selftest
 ./scripts/build-app.sh # universal build/PerKey.app (ad-hoc signed)
-./scripts/make-dmg.sh  # build/PerKey-0.1.3.dmg
+./scripts/make-dmg.sh  # build/PerKey-0.1.4.dmg
 ```
 
 `swift test` runs the XCTest suite when full Xcode is installed.
@@ -194,6 +196,11 @@ rm -rf "$HOME/Library/Application Support/PerKey"
 
 and remove PerKey from **System Settings → General → Login Items** and from
 **Privacy & Security → Input Monitoring**.
+
+## Support
+
+PerKey is free and open source. If it saves you time, you can
+[buy me a coffee](https://buymeacoffee.com/shardana23). Thank you!
 
 ## Licence
 
@@ -254,7 +261,7 @@ sistemi in italiano. Puoi forzarla per la singola app in Impostazioni di Sistema
 
 ## Installazione
 
-1. Scarica `PerKey-0.1.3.dmg` dalla pagina Releases.
+1. Scarica `PerKey-0.1.4.dmg` dalla pagina Releases.
 2. Apri il DMG e trascina **PerKey** in **Applicazioni**.
 3. Avvia PerKey da Applicazioni.
 
@@ -306,7 +313,8 @@ PerKey legge gli eventi HID delle tastiere tramite IOKit solo per sapere da
 quale dispositivo arrivano. Il contenuto degli eventi viene esaminato in
 memoria e scartato subito. L'app non contiene codice di rete, analisi o
 telemetria. Il file di configurazione elenca nomi dei dispositivi, ID
-produttore/prodotto e i layout scelti: nient'altro.
+produttore/prodotto e i layout scelti: nient'altro. L'unico link esterno è la
+pagina facoltativa Buy Me a Coffee, che si apre nel browser solo se la scegli.
 
 ## Come viene rilevato il layout
 
@@ -356,7 +364,7 @@ cd PerKey
 swift build            # debug
 swift run PerKey selftest
 ./scripts/build-app.sh # build/PerKey.app universale (firmata ad-hoc)
-./scripts/make-dmg.sh  # build/PerKey-0.1.3.dmg
+./scripts/make-dmg.sh  # build/PerKey-0.1.4.dmg
 ```
 
 Con Xcode completo, `swift test` esegue la suite XCTest.
@@ -371,6 +379,11 @@ rm -rf "$HOME/Library/Application Support/PerKey"
 
 e togli PerKey da **Impostazioni di Sistema → Generali → Elementi login** e da
 **Privacy e sicurezza → Monitoraggio input**.
+
+## Supporto
+
+PerKey è gratuito e open source. Se ti fa risparmiare tempo, puoi
+[offrirmi un caffè](https://buymeacoffee.com/shardana23). Grazie!
 
 ## Licenza
 
